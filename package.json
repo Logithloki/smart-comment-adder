@@ -1,0 +1,49 @@
+{
+  "name": "smart-comment-adder",
+  "displayName": "Smart Comment Adder",
+  "description": "AI-powered code comment generator using Groq AI",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commentAdder.start",
+        "title": "Smart Comment Adder: Add Comments"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "commentAdder.start",
+          "when": "editorHasSelection",
+          "group": "1_modification@99"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3"
+  },
+  "dependencies": {
+    "@vscode/webview-ui-toolkit": "^1.4.0",
+    "axios": "^1.13.6",
+    "dotenv": "^17.3.1"
+  }
+}
